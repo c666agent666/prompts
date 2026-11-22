@@ -101,3 +101,14 @@ For every screen you touched, check and report pass/fail:
 - Slider values jumping on track click.
 - Mixing colour/theme controls with device/behaviour controls in one long panel.
 - Declaring done without running the checks above.
+
+
+also
+
+crystal-Clear Blur-Free Text & Code Comments: Remov all backdrop-blur, text-shadow, drop-shadow, 
+and heavy bold smearing in favor of crisp font weights (500/600), solid #050811 inner boxes, 
+ 
+
+
+
+
