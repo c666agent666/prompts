@@ -1,0 +1,70 @@
+# CSS Grid Overflow & Scroll Containment Rule
+
+## Summary
+Never use a bare `1fr` (or `auto`) track for main content columns or rows in CSS Grid layouts that contain horizontally scrolling, wide, or dynamic content (such as Kanban boards, data tables, carousels, or code blocks). Always declare `minmax(0, 1fr)` on the grid track—and `min-width: 0` on nested flex or grid children—to prevent grid blowout and contain horizontal scrolling within the intended container.
+
+---
+
+## Root Cause: Why Bare `1fr` Causes Horizontal Overflow
+In CSS Grid, a `1fr` track sizing value is shorthand for `minmax(auto, 1fr)`.
+
+1. **Intrinsic Minimum (`auto`):** By default, a grid item's minimum size cannot be smaller than its `min-content` width.
+2. **Track Expansion:** If a child element inside a `1fr` column is wider than the available viewport (for example, a `2200px`-wide Kanban board inside an `1820px` screen), the `auto` minimum forces the grid column—and the entire parent grid—to expand to `2200px`.
+3. **Broken Scroll Containment:** Because the grid track expands to match the child's full width, `overflow-x: auto` on the inner wrapper never triggers. Instead, the entire page overflows horizontally.
+
+---
+
+## The Fix: `minmax(0, 1fr)` + `min-width: 0`
+Replacing `1fr` with `minmax(0, 1fr)` overrides the `auto` minimum with `0`, allowing the track to shrink below the intrinsic width of its contents and forcing the inner container to handle scrolling.
+
+### Anti-Pattern (Causes Page-Wide Horizontal Overflow)
+```css
+/* ❌ Bad: 1fr resolves to minmax(auto, 1fr), expanding to fit the 2200px child */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr 300px;
+}
+
+.kanban-wrapper {
+  overflow-x: auto; /* Never triggers because the parent column expanded */
+}
+```
+
+### Recommended Pattern (Contains Scroll Inside the Track)
+```css
+/* ✅ Good: Track shrinks to available viewport space, enabling inner scroll */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 300px;
+}
+
+/* Required if the grid item itself is a flex/grid container wrapping the scroller */
+.dashboard-main {
+  min-width: 0;
+}
+
+.kanban-wrapper {
+  overflow-x: auto;
+}
+```
+
+---
+
+## Framework & Utility Shortcuts
+
+### Tailwind CSS
+* Replace `grid-cols-[240px_1fr_300px]` with `grid-cols-[240px_minmax(0,1fr)_300px]`.
+* Add `min-w-0` to intermediate flex/grid wrapper elements around `overflow-x-auto` containers.
+
+### Vertical Overflow Equivalent (`1fr` Rows)
+The same rule applies vertically when building full-height (`100vh` / `100dvh`) app shells with scrollable panes:
+* Use `grid-template-rows: auto minmax(0, 1fr) auto;` instead of `auto 1fr auto`.
+* Pair with `min-h-0` (`min-height: 0`) on nested flex/grid containers and `overflow-y: auto` on the scrollable pane.
+
+---
+
+## Pre-Merge & AI Agent Checklist
+- [ ] **Grid Columns:** Are any `1fr` tracks holding tables, Kanban boards, code blocks, or dynamic text replaced with `minmax(0, 1fr)`?
+- [ ] **Grid Rows:** Are any `1fr` rows in fixed-height (`100dvh`) layouts replaced with `minmax(0, 1fr)`?
+- [ ] **Nested Containers:** Do intermediate flex or grid wrappers between the grid track and the scroll container have `min-width: 0` (or `min-height: 0` for vertical scroll)?
+- [ ] **Scroll Target:** Does the immediate parent of the wide/tall content declare `overflow-x: auto` (or `overflow-y: auto`)?
