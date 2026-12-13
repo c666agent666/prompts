@@ -1,0 +1,55 @@
+
+
+
+the recipe below is content-independent — swap the panels' contents and the behavior stays.
+
+stage  (fixed viewport, page never scrolls)
+└─ panel   (absolute, geometry stored as fractions 0..1)
+   ├─ head (ONE flex line: title · controls · zoom)
+   └─ body (flex:1, overflow:auto)  ← content in em + 1fr rows
+
+The recipe
+
+1. Two coordinate systems. Panel position/size are stored as fractions of the stage, never pixels: left = x × stageWidth. 
+
+Resize the window and every panel keeps its proportion. 
+
+Only tiny 
+minimums (230×130 px) are absolute, so a panel can't vanish. (applyLayout())
+
+2. One scale knob per panel. 
+
+Each panel sets font-size: calc(12.5px × var(--z)), and every inner size — rows, bars, gaps, tables — is written in em. 
+
+Pressing A−/A+ changes that single CSS 
+variable and the entire section scales together. That is the whole "every element in a section is resizable" feature: one variable, not forty rules.
+
+3. Fill or scroll. 
+
+Each panel is a flex column: header fixed, body flex:1; min-height:0; overflow:auto. 
+Content uses grid rows of 1fr so it stretches to fill whatever height the panel has; 
+a script reads the body's real clientHeight and decides how many columns fit, or switches to fixed-height rows plus an inner scrollbar when rows would become too small. 
+This is why the folders list fills its panel with no dead strip. (fillFolders())
+
+4. `min-width:0` on flex/grid children. 
+
+One line, big effect: without it, long paths force panels wider instead of shrinking; with it, names ellipsize and the panel can get as narrow as you drag 
+it.
+
+5. One-line headers. 
+
+The header is a single flex row with flex-wrap:nowrap; title and controls are flex:none, the hint gets min-width:0 + ellipsis, a spacer absorbs leftover width. 
+
+Nothing ever wraps onto a second line.
+
+6. Vector drawing, measured on resize. 
+
+The treemap is SVG, not canvas. 
+
+On every resize the script reads the element's actual clientWidth/Height, sets viewBox to match and re-lays out the tiles; 
+a ResizeObserver fires that automatically. 
+
+Result: always pixel-crisp at any panel size — that's the "high definition" effect.
+
+
+
