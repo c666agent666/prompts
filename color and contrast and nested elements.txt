@@ -1,0 +1,12 @@
+
+also background darkest, then next layer slightly brighter with even brighter 1 px outline, 
+  
+  any child elements follow the same rule, contrast must be human verifyable noticable to the human eye, 
+  
+  never too low contrast, always slight sublte to noticable gradeints which do not ruin human perception of text, 
+  
+  text layout design, so , 
+
+that heading, use the space next to heading even if it means 
+
+writing code for 1 line multiple times to avoid wasted empty sections. 
