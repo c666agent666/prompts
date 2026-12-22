@@ -1,0 +1,33 @@
+design language positions and linebreaks
+
+Design rule: nothing is bigger than its content needs.
+
+- No element spans the full width or height of the screen or its
+  container: headers, footers, bars, panels, cards, dialogs, tables,
+  inputs and buttons alike.
+- Size each element from what it holds. Measure the longest realistic
+  content, add consistent padding, and stop there.
+- Set maximum sizes, not fixed ones. An element with little content is
+  small. One with a lot grows to its limit, then scrolls inside.
+- Size each input to the value expected in it, not to the space left over.
+- Put an action beside what it acts on, on the same line, if it fits.
+  Wrap only when there is no room.
+- Group related fields and controls in one row where they stay readable.
+  Do not stack them by default.
+- Dialogs and pop-ups are as small as their content and never stretch
+  to a preset size.
+- Leftover space stays empty background. Do not stretch elements to
+  fill it.
+- Keep text readable and targets easy to click. Save space by removing
+  waste, not by shrinking type.
+- Before delivering, render every screen and state, and check for
+  oversized boxes, empty areas inside elements, needless line breaks,
+  clipped text and overlaps. Fix them first.
+
+  - No large headings. A title is a small label.
+- A title never takes a line of its own when content or controls can
+  share that line.
+- Put a field's hint inside the field, not on a line above it. Keep an
+  accessible label for screen readers.
+- Never let a dialog's border sit on top of another element's border.
+  Hide or dim what is behind it.
